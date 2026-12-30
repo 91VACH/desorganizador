@@ -7,55 +7,80 @@
 <title>La parrilla</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;
-  --fondo:#f2f6f1;--papel:#fff;--tinta:#18231b;--suave:#566359;--linea:#d6dfd5;
-  --verde:#1f6b41;--sobre:#fff;--menta:#dfeee2;--cuadro:rgba(31,107,65,.38);
-  --rojo:#b3261e;--rosa:#fbe6e3;--ambar:#805300;--crema:#fbefcf;
+  --fondo:#f1f3f6;--papel:#fff;--tinta:#1d2029;--suave:#5a6070;--linea:#d9dde4;
+  --verde:#17693f;--menta:#eceff3;--cuadro:rgba(214,48,40,.62);--link:#b02f1b;
+  --rojo:#b3261e;--rosa:#ffe1dc;--ambar:#754b00;--crema:#fff0c4;
+  --mostaza:#ffc53d;--borde:#d99a00;--negro:#1d2029;--mezcla:14%;
   --titulo:"Bricolage Grotesque",system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root{
-  --fondo:#101511;--papel:#1a211c;--tinta:#e8efe8;--suave:#a4b1a7;--linea:#303b33;
-  --verde:#74c796;--sobre:#0c1a11;--menta:#203a2a;--cuadro:rgba(116,199,150,.26);
-  --rojo:#ff9a8f;--rosa:#43211e;--ambar:#f0c564;--crema:#3a2f14}}
+  --fondo:#14161c;--papel:#1e2129;--tinta:#f0f1f4;--suave:#aeb3c0;--linea:#343945;
+  --verde:#7fe0a8;--menta:#292d38;--cuadro:rgba(232,74,62,.6);--link:#ff9c86;
+  --rojo:#ff9a8f;--rosa:#50262f;--ambar:#ffd479;--crema:#40361c;--mezcla:34%}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--fondo);color:var(--tinta);font:17px/1.5 system-ui,"Segoe UI",sans-serif}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:17px/1.5 Nunito,system-ui,"Segoe UI",sans-serif}
 h1,h2,h3{font-family:var(--titulo);line-height:1.12;margin:0;text-wrap:balance}
 h1{font-size:clamp(1.9rem,5vw,3rem);font-weight:800;letter-spacing:-.02em}
 h2{font-size:1.6rem;font-weight:800;letter-spacing:-.01em}h3{font-size:1.1rem;font-weight:700}
 p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
-a{color:var(--verde)}
-:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
-.mantel{height:36px;background-color:var(--papel);
-  background-image:linear-gradient(90deg,var(--cuadro) 50%,transparent 50%),linear-gradient(var(--cuadro) 50%,transparent 50%);background-size:24px 24px}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.mantel{height:12px;background-color:var(--papel);
+  background-image:linear-gradient(90deg,var(--cuadro) 50%,transparent 50%),linear-gradient(var(--cuadro) 50%,transparent 50%);background-size:12px 12px}
 .barra{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 20px;background:var(--papel);border-bottom:1px solid var(--linea);flex-wrap:wrap}
 .barra .marca{font:800 1.15rem var(--titulo)}
 .barra .der{display:flex;gap:10px;align-items:center;font-size:.9rem;flex-wrap:wrap}
 .cuerpo{max-width:820px;margin:0 auto}
 nav{display:flex;gap:6px;justify-content:center;padding:12px 16px 0}
 nav a{display:flex;gap:8px;align-items:center;padding:10px 18px;border-radius:10px;text-decoration:none;color:var(--tinta);font-weight:600}
-nav a:hover{background:var(--menta)}nav a.on{background:var(--verde);color:var(--sobre)}
+nav a:hover{background:var(--menta)}nav a.on{background:var(--mostaza);color:var(--negro)}
 main{padding:24px 20px 60px;display:flex;flex-direction:column;gap:20px;min-width:0}
 .volver{align-self:flex-start;text-decoration:none;font-weight:600;padding:6px 0}
-.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
-.ficha{display:flex;gap:14px;align-items:center;padding:16px;background:var(--papel);border:1px solid var(--linea);border-radius:12px;text-decoration:none;color:var(--tinta);min-height:76px}
-.ficha:hover{border-color:var(--verde)}.ficha>span:first-child{font-size:1.8rem;line-height:1}.ficha b{display:block}
-.cara{width:42px;height:42px;border-radius:50%;background:var(--menta);color:var(--verde);display:grid;place-items:center;font-weight:700;flex:none}
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
+.ficha{position:relative;display:flex;flex-direction:column;gap:12px;padding:16px;min-height:136px;border-radius:14px;border:1px solid var(--linea);text-decoration:none;color:var(--tinta);background:var(--papel);text-align:left;align-items:flex-start;justify-content:flex-start}
+.ficha>span:first-child,.titular .ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:1.6rem;line-height:1;background:color-mix(in srgb,var(--c,var(--suave)) var(--mezcla),var(--papel));flex:none}
+.ficha b{display:block;font:800 1.1rem/1.2 var(--titulo)}.ficha small{font-size:.9rem;line-height:1.3;display:block;margin-top:3px;color:var(--suave)}
+a.ficha:hover{border-color:var(--c)}
+.ficha.mas{background:none;border:2px dashed var(--suave);align-items:center;justify-content:center;text-align:center}
+.editando .ficha[data-mod]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border:2px dashed var(--c)}
+.ficha.lleva{cursor:grabbing;z-index:4;box-shadow:0 14px 30px rgba(0,0,0,.35);transition:none}
+.ficha .acc{position:absolute;top:8px;right:8px;display:flex;gap:6px}.ficha .acc button{width:40px;min-height:40px;padding:0;border-radius:50%;background:var(--papel);color:var(--tinta)}
+.cara{width:42px;height:42px;border-radius:50%;background:var(--c,var(--menta));color:#fff;display:grid;place-items:center;font-weight:800;line-height:1;flex:none}
+.cara.s{width:28px;height:28px;font-size:.8rem;margin-left:-7px;border:2px solid var(--papel)}
+.titular{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.titular h2{font-size:1.9rem}
+.av{height:12px;border-radius:6px;background:var(--menta);overflow:hidden;margin:14px 0 6px}.av i{display:block;height:100%;background:var(--mostaza)}
+.rapido{display:flex;gap:8px;align-items:center;background:var(--menta);border-radius:14px;padding:8px}.rapido input{border-color:transparent}.rapido input[type=number]{max-width:105px}.rapido button{flex:none;width:48px;padding:0;font-size:1.4rem}
+.voto{position:relative;width:100%;justify-content:space-between;text-align:left;border:2px solid var(--linea);border-radius:14px;padding:12px 14px;min-height:60px;overflow:hidden;isolation:isolate}
+.voto::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c);opacity:.28;z-index:-1}
+.voto.on{border-color:var(--c)}
+.seg{display:flex;background:var(--menta);border-radius:12px;padding:3px;gap:2px}.seg button{border:0;background:none;min-height:42px;min-width:46px;padding:4px 8px;font-size:.95rem;color:var(--suave)}.seg button.on{background:var(--mostaza);color:var(--negro);font-weight:800}
+.elige{border:0;padding:0;margin:0;min-width:0}.elige legend{font-size:.9rem;font-weight:700;padding:0;margin-bottom:6px}
+.elige>div{display:flex;flex-wrap:wrap;gap:7px;max-height:214px;overflow-y:auto;padding:3px}
+dialog .elige label{flex-direction:row;align-items:center;gap:7px;border:2px solid var(--linea);border-radius:99px;padding:3px 14px 3px 4px;min-height:46px;cursor:pointer;font-size:.95rem;position:relative}
+.elige input{position:absolute;opacity:0;width:1px!important;height:1px!important;min-height:0!important}.elige .cara{width:36px;height:36px;font-size:.95rem}
+dialog .elige label:has(:checked){border-color:var(--borde);background:var(--mostaza);color:var(--negro)}.elige label:has(:focus-visible){outline:3px solid var(--link);outline-offset:2px}
+dialog .elige.e label{padding:0;width:48px;justify-content:center;font-size:1.55rem;border-radius:14px}dialog .elige.c label{width:46px;padding:0;background:var(--c)!important;border-width:4px}dialog .elige.c label:has(:checked){border-color:var(--tinta)}
+.mas-menos{display:flex;align-items:center;gap:14px;justify-content:center}.mas-menos button{width:58px;height:58px;border-radius:50%;font-size:1.8rem;padding:0}.mas-menos b{font:800 3rem/1 var(--titulo);min-width:80px;text-align:center}
+.sorteo{display:grid;gap:10px}.sorteo>div{display:flex;gap:12px;align-items:center;background:var(--menta);border-radius:14px;padding:10px 12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ico-b{width:42px;padding:0!important}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 .grande{font:800 clamp(2rem,8vw,2.8rem)/1.1 var(--titulo);letter-spacing:-.02em}
 .nombres{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .nombres button{justify-content:flex-start;min-height:60px;font-weight:600;font-size:1.05rem;gap:12px;text-align:left}
 .pasos{list-style:none;margin:0;padding:0;display:grid;gap:10px}.pasos li{display:flex;gap:12px;align-items:center}
 .pasos i{font-style:normal;width:30px;height:30px;border-radius:50%;border:2px solid var(--verde);display:grid;place-items:center;font-weight:700;flex:none;font-size:.9rem}
-.pasos .ok i{background:var(--verde);color:var(--sobre)}.pasos .ok{color:var(--suave)}
+.pasos .ok i{background:var(--verde);color:var(--papel)}.pasos .ok{color:var(--suave)}
 summary{cursor:pointer;font-weight:600;min-height:32px}details>:not(summary){margin-top:12px}
-.panel{background:var(--papel);border:1px solid var(--linea);border-radius:12px;padding:18px;min-width:0}
+.panel{background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:20px;min-width:0}
 .fila{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.entre{justify-content:space-between}
 .col{display:flex;flex-direction:column;gap:12px}.crece{flex:1;min-width:0}
 .suave{color:var(--suave)}.chico{font-size:.88rem}.num{font-variant-numeric:tabular-nums}.fuerte{font-weight:700}
 .rojo{color:var(--rojo)}.verde{color:var(--verde)}
 button,.boton{border:1px solid var(--linea);background:var(--papel);border-radius:8px;padding:9px 16px;min-height:46px;cursor:pointer;text-decoration:none;color:var(--tinta);display:inline-flex;align-items:center;justify-content:center;gap:6px}
 button:hover,.boton:hover{border-color:var(--verde)}
-.pri{background:var(--verde);color:var(--sobre);border-color:var(--verde);font-weight:600}
+.pri{background:var(--mostaza);color:var(--negro);border-color:var(--borde);font-weight:800}
 .mini{min-height:40px;padding:6px 12px;font-size:.92rem}.plano{border-color:transparent;background:none}
 button:disabled{opacity:.45;cursor:default}
 input:not([type=checkbox]),select,textarea{border:1px solid var(--linea);background:var(--papel);border-radius:8px;padding:9px 12px;min-height:46px;width:100%;min-width:0}
@@ -100,6 +125,8 @@ dialog label.check{flex-direction:row;align-items:center;gap:10px;font-size:1rem
   nav a{flex:1;flex-direction:column;gap:0;padding:6px 2px;font-size:.82rem;min-width:0}nav a span{font-size:1.35rem;line-height:1.3}
   main{padding:18px 14px 110px}.barra{padding:10px 14px;flex-wrap:nowrap}#toast{bottom:86px;width:max-content}
   dialog #toast{bottom:20px}
+  .rapido:has([name=p]){flex-wrap:wrap}.rapido:has([name=p]) [name=n]{flex:1 1 100%}.rapido:has([name=p]) [name=p]{flex:1;max-width:none}
+  .fichas{grid-template-columns:1fr 1fr;gap:10px}.titular .fila{width:100%}
   .lista .crece{flex:1 1 170px}
   .ing{grid-template-columns:1fr 1fr 1fr}.ing .n{grid-column:1/-1}.ing .q{grid-column:span 2}
   dialog{margin-bottom:0;width:100%;max-width:100%;border-radius:18px 18px 0 0}.pie button{flex:1}}
@@ -117,13 +144,17 @@ dialog label.check{flex-direction:row;align-items:center;gap:10px;font-size:1rem
    Vacío = modo de prueba, los datos quedan solo en este navegador.
    No escribas aquí contraseñas: este archivo es público.
    ============================================================ */
-const URL_API = 'https://script.google.com/macros/s/AKfycbwJUii7q_5BPcnBKYVw5D2ogQtKtz-ruwXsnSvM8RRjIyiRzwXQpfO8Y3uRrwnZv877/exec';
+const URL_API = '';
 
 const TABLAS = ['evento','modulos','personas','gastos','ingredientes','tragos','cuotas','pagos','tareas','preguntas','opciones','votos','autos','pasajeros','agenda','calculo'];
 const UNIDADES = ['UND','kg','g','L','paquete','bolsa'];
 const CON_COSTO = ['gastos','tragos'];
 
 const PLANTILLAS = [
+  {tipo:'gastos',icono:'🥩',titulo:'Comida',desc:'Platos, recetas e ingredientes'},
+  {tipo:'gastos',icono:'🏡',titulo:'Local',desc:'Alquiler y garantía'},
+  {tipo:'tragos',icono:'🍹',titulo:'Tragos',desc:'Quién lleva qué, con foto'},
+  {tipo:'tareas',icono:'✅',titulo:'Tareas',desc:'Qué falta hacer y quién lo hace'},
   {tipo:'gastos',icono:'🧾',titulo:'Otros gastos',desc:'Cualquier costo que se divide'},
   {tipo:'gastos',icono:'🎈',titulo:'Decoración',desc:'Con costos repartidos'},
   {tipo:'gastos',icono:'🎁',titulo:'Regalo o premio',desc:'Colecta para un regalo'},
@@ -240,7 +271,8 @@ async function sync() {
       const n = Object.assign(vacio(), r.datos);
       cola.forEach(o => aplicar(n, o));
       const cambio = JSON.stringify(n) !== JSON.stringify(S);
-      S = n; version = r.version;
+      const viejo = S; S = n; version = r.version;
+      if (cambio && viejo.evento.evento) novedades(viejo);
       if (!S.evento.evento) { if (!esAdmin()) { fallo = 'vacio'; pintar(); return; } ocupado = false; await sembrarRed(); return; }
       if (cambio || otroRol) pintar();
     }
@@ -254,6 +286,12 @@ async function sync() {
     ocupado = false;
     if (otra) { otra = false; clearTimeout(espera); espera = setTimeout(sync, 300); }
   }
+}
+function novedades(v) {
+  const l = [], de = (t, f) => Object.values(S[t]).forEach(r => { if (r.autor && r.autor !== yo && S.personas[r.autor] && !v[t][r.id]) l.push(nombre(r.autor) + f(r)); });
+  de('gastos', r => ' anotó ' + r.nombre); de('tragos', r => ' va a llevar ' + r.nombre); de('pagos', r => ' anotó un pago');
+  Object.values(S.tareas).forEach(t => { if (t.hecho && v.tareas[t.id] && !v.tareas[t.id].hecho && t.encargado && t.encargado !== yo) l.push(nombre(t.encargado) + ' terminó: ' + t.nombre); });
+  if (l.length) aviso(l[0] + (l.length > 1 ? ' y ' + (l.length - 1) + ' novedades más' : ''));
 }
 function ponerRed(t, detalle) { estadoRed = t; const e = $('#red'); if (e) { e.textContent = t; e.title = detalle || ''; } }
 
@@ -350,14 +388,15 @@ function calcular() {
 const quien = id => id === 'caja' ? 'Caja común' : nombre(id) || 'Alguien';
 
 /* ---------- pintar ---------- */
+let arreglando = false;
 let sucio = false, apretado = false, enCambio = false, pendiente = false;
 function pintar() {
   if (sucio || apretado || enCambio) { pendiente = true; return; }
   pendiente = false;
-  const a = document.activeElement, foco = $('#app').contains(a) ? a.dataset.f || a.dataset.c : '', sx = $('nav')?.scrollLeft || 0;
+  const a = document.activeElement, foco = $('#app').contains(a) ? a.dataset.f || a.dataset.c : '';
+  const escrito = [...document.querySelectorAll('#app .rapido input')].filter(e => e.value).map(e => [e.dataset.f, e.value]);
   $('#app').innerHTML = pagina();
-  const nav = $('nav'), on = nav?.querySelector('.on');
-  if (nav) { nav.scrollLeft = sx; if (on && (on.offsetLeft < sx || on.offsetLeft + on.offsetWidth > sx + nav.clientWidth)) nav.scrollLeft = on.offsetLeft - 20; }
+  escrito.forEach(([f, v]) => { const e = [...document.querySelectorAll('.rapido input')].find(x => x.dataset.f === f); if (e) e.value = v; });
   if (foco) [...document.querySelectorAll('#app [data-c],#app [data-f]')].find(e => (e.dataset.f || e.dataset.c) === foco)?.focus({preventScroll: true});
   cargarFotos();
 }
@@ -369,7 +408,7 @@ document.addEventListener('focusout', () => setTimeout(() => { if (sucio) { suci
 
 const opts = (lista, v) => lista.map(o => { const [k, t] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(k)}"${String(v ?? '') === String(k) ? ' selected' : ''}>${esc(t)}</option>`; }).join('');
 const optPers = vacioTxt => [['', vacioTxt], ...todos('personas').map(p => [p.id, p.nombre])];
-const SOLO_ORG = new Set(['editarModulo','secciones','crearModulo','mover','editarEvento','editarPregunta','editarOpcion','editarAgenda','editarCalculo','aGastos','sortear','todoAuto','cuotaPagada','editarCuota','variosAmigos','quitarPago','editarTarea']);
+const SOLO_ORG = new Set(['editarModulo','apagar','arreglar','personas','secciones','crearModulo','mover','editarEvento','editarPregunta','editarOpcion','editarAgenda','editarCalculo','aGastos','sortear','todoAuto','cuotaPagada','editarCuota','variosAmigos','quitarPago','editarTarea']);
 const SOLO_ADMIN = new Set(['crearAcceso','crearTodos','editarAcceso']);
 function permite(a, d) {
   if (SOLO_ADMIN.has(a)) return esAdmin();
@@ -378,7 +417,7 @@ function permite(a, d) {
   if (a === 'editarGasto') return !d.id || S.gastos[d.id]?.autor === yo;
   if (a === 'editarTrago') return !d.id || S.tragos[d.id]?.persona === yo;
   if (a === 'editarAuto') return !d.id || S.autos[d.id]?.conductor === yo;
-  if (a === 'editarPersona') return d.id === yo;
+  if (a === 'editarPersona' || a === 'asiste') return d.id === yo;
   if (a === 'noCompre') return S[d.t][d.id]?.comprador === yo;
   if (a === 'pagado') return d.de === yo || d.a === yo;
   if (a === 'bajar') { const x = S.pasajeros[d.id]; return x?.persona === yo || S.autos[x?.auto]?.conductor === yo; }
@@ -386,10 +425,17 @@ function permite(a, d) {
   return true;
 }
 const optMio = (txt, actual) => organiza() ? optPers(txt) : optPers(txt).filter(([id]) => !id || id === yo || id === actual);
-const btn = (a, txt, d = {}, c = '') => !permite(a, d) ? '' : `<button type="button" class="${c}" data-a="${a}"${Object.entries(d).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')}>${txt}</button>`;
+const btn = (a, txt, d = {}, c = '') => !permite(a, d) ? '' : `<button type="button" class="${c}${txt === 'Editar' ? ' ico-b' : ''}" data-a="${a}"${Object.entries(d).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')}>${txt === 'Editar' ? '<span aria-hidden="true">✏️</span><span class="sr">Editar</span>' : txt}</button>`;
 const nada = (t, b = '') => `<div class="vacio">${t}<br>${b}</div>`;
 const enc = (id, t, rid) => nombre(id) ? `<span class="etq">${id === yo ? 'Te encargas tú' : 'Se encarga ' + esc(nombre(id))}</span>` : btn('meEncargo', 'Me encargo yo', {t, id: rid}, 'mini');
-const cara = n => `<span class="cara" aria-hidden="true">${esc([...(n || '?')][0].toUpperCase())}</span>`;
+const COLORES = ['#b5473a','#8f6212','#55752a','#2f70a3','#7257b0','#a84573','#a85420','#267a63'];
+const ICONOS = ['🥩','🌭','🍗','🌽','🥗','🍕','🍔','🍰','🍹','🍺','🥤','🧊','🏡','🏖️','⛺','🧾','🛒','💸','🎁','🎈','🎲','🎮','⚽','🃏','🎵','🎤','📸','🎒','🧹','🩹','🌧️','🚗','⏱️','🗳️','🧮','✅'];
+const huella = t => [...String(t)].reduce((a, c) => (a * 31 + c.codePointAt(0)) >>> 0, 7);
+const COLOR_DE = {comida: 0, local: 3, tragos: 4, compras: 1, cuentas: 7, tareas: 6, juegos: 5, calculo: 2, votacion: 3, transporte: 1, agenda: 4};
+const colorOk = c => COLORES.includes(c) ? c : '';
+const colorMod = m => colorOk(m.color) || COLORES[COLOR_DE[m.id] ?? huella(m.id) % COLORES.length];
+const caraDe = (p, c = '') => `<span class="cara ${c}" style="--c:${COLORES[huella(p.id + 'c') % COLORES.length]}" title="${esc(p.nombre)}" aria-hidden="true">${esc([...(p.nombre || '?')][0].toUpperCase())}</span>`;
+const cara = n => { const p = todos('personas').find(x => x.nombre === n); return caraDe(p || {id: String(n), nombre: String(n)}); };
 
 function pagina() {
   if (URL_API && !sesion) return vEntrar();
@@ -405,15 +451,26 @@ function pagina() {
 }
 const grupo = m => ['gastos', 'tragos', 'compras', 'cuentas', 'calculo'].includes(m.tipo) ? 'dinero' : 'organizar';
 const ruta = () => { const h = location.hash.slice(1); if (h === 'usuarios' && URL_API && esAdmin()) return h; return ['dinero', 'organizar', 'gente'].includes(h) || S.modulos[h] && S.modulos[h].activo !== false && VISTAS[S.modulos[h].tipo] ? h : 'inicio'; };
-const cabeza = m => `<a class="volver" href="#${grupo(m)}">← ${grupo(m) === 'dinero' ? 'Gastos' : 'Organizar'}</a><div class="fila entre"><h2>${esc(m.icono)} ${esc(m.titulo)}</h2><div class="fila">${enc(m.encargado, 'modulos', m.id)}${btn('editarModulo', 'Ajustes', {id: m.id}, 'mini')}</div></div>`;
+const rapido = (tipo, id, ph, precio) => `<form class="rapido" data-tipo="${tipo}" data-id="${esc(id)}"><input name="n" data-f="rap-${esc(id)}" required maxlength="100" placeholder="${ph}" aria-label="${ph}" autocomplete="off" enterkeyhint="done">${precio ? `<input name="p" data-f="rapp-${esc(id)}" type="number" min="0" step="any" inputmode="decimal" placeholder="Precio" aria-label="Precio">` : ''}<button type="submit" class="pri" aria-label="Agregar">＋</button></form>`;
+document.addEventListener('submit', e => {
+  const f = e.target; if (!f.classList.contains('rapido')) return;
+  e.preventDefault();
+  const n = f.elements.n.value.trim(), id = f.dataset.id; if (!n) return;
+  const r = f.dataset.tipo === 'gasto' ? nuevoReg('gastos', {modulo: id, nombre: n, cantidad: 1, unidad: 'UND', precio: num(f.elements.p.value)})
+    : f.dataset.tipo === 'opcion' ? nuevoReg('opciones', {pregunta: id, nombre: n}) : nuevoReg('tareas', {modulo: id, nombre: n, hecho: false});
+  f.reset(); sucio = false; f.elements.n.focus(); hacer([r]);
+});
+const cabeza = m => `<a class="volver" href="#${grupo(m)}">← ${grupo(m) === 'dinero' ? 'Gastos' : 'Organizar'}</a><header class="titular" style="--c:${colorMod(m)}"><span class="ico" aria-hidden="true">${esc(m.icono || '📌')}</span><h2 class="crece">${esc(m.titulo)}</h2><div class="fila">${enc(m.encargado, 'modulos', m.id)}${btn('editarModulo', 'Personalizar', {id: m.id}, 'mini')}</div></header>`;
 
 const AYUDA = `<details><summary>Si tú organizas, revisa esto</summary><ol><li>En Apps Script entra a <b>Implementar &gt; Gestionar implementaciones</b> y pulsa el lápiz.</li><li>“Ejecutar como” debe decir <b>Yo</b> y “Quién tiene acceso”, <b>Cualquier persona</b> (no “con cuenta de Google”).</li><li>Si cambiaste Code.gs, elige <b>Nueva versión</b> antes de implementar.</li><li>La URL pegada en index.html debe terminar en <b>/exec</b>.</li><li>Un bloqueador de anuncios también puede impedir la conexión.</li></ol></details>`;
 const TEXTO_FALLO = {internet: 'No tienes internet. Revisa tu conexión y vuelve a intentar.', acceso: 'No pudimos conectar con los datos. No es culpa tuya: vuelve a intentar y, si sigue igual, avísale a quien organiza.'};
+// Al pegar desde un chat suelen colarse espacios o caracteres invisibles.
+const limpia = v => v.replace(/[\u200b-\u200f\u2060\ufeff]/g, '').trim();
 let ultimoUsuario = leerLS('parrilla.usuario') || '';
 function vEntrar() {
   return `<div class="cuerpo"><main><form id="entrar" class="panel col" style="max-width:440px;width:100%;margin:0 auto"><h1>¡Hola!</h1><p class="suave">Entra con el usuario y la contraseña que te dieron.</p>
     <label class="col" style="gap:4px"><b>Usuario</b><input name="usuario" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" value="${esc(ultimoUsuario)}"></label>
-    <label class="col" style="gap:4px"><b>Contraseña</b><input name="contrasena" type="password" required autocomplete="current-password"></label>
+    <label class="col" style="gap:4px"><b>Contraseña</b><input name="contrasena" type="password" required autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
     <label class="fila"><input type="checkbox" id="verc"> Mostrar contraseña</label>
     <div id="malo" role="alert"></div><button type="submit" class="pri">Entrar</button><p class="suave">¿La olvidaste? Pídele una nueva a quien organiza.</p></form></main></div>`;
 }
@@ -424,7 +481,7 @@ document.addEventListener('submit', async e => {
   const f = e.target, b = f.querySelector('[type=submit]'), malo = f.querySelector('#malo');
   b.disabled = true; b.textContent = 'Entrando…'; malo.innerHTML = '';
   try {
-    const u = f.elements.usuario.value.trim().toLowerCase(), r = await api({accion: 'entrar', usuario: u, contrasena: f.elements.contrasena.value});
+    const u = limpia(f.elements.usuario.value).toLowerCase(), r = await api({accion: 'entrar', usuario: u, contrasena: limpia(f.elements.contrasena.value)});
     if (ultimoUsuario !== r.yo.usuario) limpiarDatos();
     ultimoUsuario = r.yo.usuario; guardarLS('parrilla.usuario', ultimoUsuario);
     ponerSesion({...r.yo, token: r.token}); fallo = ''; mirando = false; sucio = false; pintar(); sync();
@@ -471,6 +528,11 @@ function vQuien(ev) {
 }
 const cuandoDonde = ev => [fechaTxt(ev.fecha, {weekday:'long', day:'numeric', month:'long'}), ev.hora, ev.lugar].filter(Boolean).join(', ');
 
+function avance(R) {
+  const ev = S.evento.evento, act = new Set(activos().map(m => m.id)), v = vienen(), t = todos('tareas', x => act.has(x.modulo)), p = [ev.fecha && ev.lugar ? 1 : ev.fecha || ev.lugar ? .5 : 0, v.length ? v.filter(x => x.asiste === 'si').length / v.length : 0, R.total ? R.comprado / R.total : 0];
+  if (t.length) p.push(t.filter(x => x.hecho).length / t.length);
+  return Math.round(p.reduce((a, x) => a + x, 0) / p.length * 100);
+}
 function vInicio(ev, R) {
   const d = diasPara(ev.fecha), v = vienen(), yop = S.personas[yo], mio = R.per[yo], act = new Set(activos().map(m => m.id));
   const cuenta = d === null ? '' : d > 1 ? `Faltan ${d} días` : d === 1 ? '¡Es mañana!' : d === 0 ? '¡Es hoy!' : 'Ya pasó';
@@ -489,7 +551,10 @@ function vInicio(ev, R) {
   const sinP = secs.flatMap(s => s.ls).filter(l => !l.total).length; if (sinP) al.push(`${sinP === 1 ? 'Hay 1 gasto' : `Hay ${sinP} gastos`} sin precio`);
   const venc = tareas.filter(t => { const x = diasPara(t.fecha); return x !== null && x < 0; }); if (venc.length) al.push('Tareas atrasadas: ' + venc.map(t => esc(t.nombre)).join(', '));
   v.filter(p => p.alergias).forEach(p => al.push(`Ojo con la comida de ${esc(p.nombre)}: ${esc(p.alergias)}`));
-  return `<div><h1>${yop ? 'Hola, ' + esc(yop.nombre) : esc(ev.nombre)}</h1><p>${cuenta ? `<b class="verde">${cuenta}.</b> ` : ''}<span class="suave">${esc(cuandoDonde(ev)) || 'Todavía no hay fecha ni lugar.'}</span>${mapa ? ` <a href="${esc(mapa)}" target="_blank" rel="noopener">Cómo llegar</a>` : ''}</p></div>
+  const pct = avance(R);
+  return `<section><h1>${yop ? 'Hola, ' + esc(yop.nombre) : esc(ev.nombre)}</h1><p>${cuenta ? `<b>${cuenta}.</b> ` : ''}<span class="suave">${esc(cuandoDonde(ev)) || 'Todavía no hay fecha ni lugar.'}</span>${mapa ? ` <a href="${esc(mapa)}" target="_blank" rel="noopener">Cómo llegar</a>` : ''}</p>
+    <div class="av" role="img" aria-label="Avance ${pct} por ciento"><i style="width:${pct}%"></i></div><p class="suave"><b>${pct}%</b> organizado</p></section>
+  ${v.length ? `<div class="fila entre"><div class="fila" style="gap:0;padding-left:7px">${v.slice(0, 14).map(p => caraDe(p, 's')).join('')}<span style="margin-left:10px" class="suave">${v.filter(p => p.asiste === 'si').length} de ${v.length} confirmados</span></div>${yop ? btn('editarPersona', 'Mi perfil', {id: yo}, 'mini') : ''}</div>` : ''}
   ${URL_API ? '' : '<p class="aviso">Estás en modo de prueba: solo tú ves estos datos.</p>'}
   ${!organiza() || pasos.every(p => p[0]) ? '' : `<section class="panel col"><h3>Para empezar</h3><ol class="pasos">${pasos.map(([ok, t, a], i) => `<li class="${ok ? 'ok' : ''}"><i>${ok ? '✓' : i + 1}</i><span class="crece">${t}</span>${ok ? '' : btn(a, 'Hacer', {}, 'mini')}</li>`).join('')}</ol></section>`}
   ${ev.nota ? `<section class="panel"><h3>📣 Aviso</h3><p style="white-space:pre-line">${esc(ev.nota)}</p></section>` : ''}
@@ -521,7 +586,40 @@ function estadoDe(m, R) {
   if (m.tipo === 'transporte') { const a = todos('autos', x => x.modulo === m.id); return a.length ? k(a.length)('auto', 'autos') : 'Quién lleva auto'; }
   return 'El plan hora por hora';
 }
-const fichas = (g, R) => `<div class="fichas">${activos().filter(m => grupo(m) === g).map(m => `<a class="ficha" href="#${esc(m.id)}"><span aria-hidden="true">${esc(m.icono || '📌')}</span><span><b>${esc(m.titulo)}</b><span class="suave num">${esc(estadoDe(m, R))}</span></span></a>`).join('')}</div><div>${btn('secciones', 'Agregar o quitar secciones')}</div>`;
+const fichas = (g, R) => `<div class="fila entre"><h3>${arreglando ? 'Arrastra para ordenar' : g === 'dinero' ? '¿En qué se va la plata?' : '¿Qué quieres ver?'}</h3>${btn('arreglar', arreglando ? '✓ Listo' : 'Personalizar', {}, arreglando ? 'pri' : 'mini')}</div>
+  <div class="fichas${arreglando ? ' editando' : ''}">${activos().filter(m => grupo(m) === g).map(m => {
+    const dentro = `<span aria-hidden="true">${esc(m.icono || '📌')}</span><span><b>${esc(m.titulo)}</b><small class="num">${esc(estadoDe(m, R))}</small></span>`;
+    return arreglando ? `<div class="ficha" style="--c:${colorMod(m)}" tabindex="0" data-mod="${esc(m.id)}" data-f="mod-${esc(m.id)}" aria-label="${esc(m.titulo)}: usa las flechas para moverla">${dentro}<span class="acc"><button type="button" data-a="editarModulo" data-id="${esc(m.id)}" aria-label="Cambiar ${esc(m.titulo)}">✏️</button><button type="button" data-a="apagar" data-id="${esc(m.id)}" aria-label="Quitar ${esc(m.titulo)}">✕</button></span></div>`
+      : `<a class="ficha" style="--c:${colorMod(m)}" href="#${esc(m.id)}">${dentro}</a>`; }).join('')}${arreglando ? btn('secciones', '<span aria-hidden="true">＋</span><b>Agregar sección</b>', {}, 'ficha mas') : ''}</div>`;
+/* Guarda el orden nuevo de un grupo sin mover las secciones del otro. */
+function ordenar(ids) {
+  const ms = todos('modulos'), cola = ids.map(id => S.modulos[id]);
+  const nueva = ms.map(m => ids.includes(m.id) ? cola.shift() : m);
+  hacer(nueva.map((m, k) => m.orden !== k + 1 && op('modulos', m.id, {orden: k + 1})).filter(Boolean));
+}
+const idsFichas = () => [...document.querySelectorAll('.ficha[data-mod]')].map(e => e.dataset.mod);
+let arrastre = null;
+document.addEventListener('pointerdown', e => {
+  const f = e.target.closest?.('.ficha[data-mod]'); if (!f || e.target.closest('button') || e.button) return;
+  arrastre = {f, x: e.clientX, y: e.clientY}; f.setPointerCapture(e.pointerId); f.classList.add('lleva');
+});
+document.addEventListener('pointermove', e => {
+  if (!arrastre) return;
+  const {f} = arrastre; f.style.transform = `translate(${e.clientX - arrastre.x}px,${e.clientY - arrastre.y}px) scale(1.06)`;
+  const otra = [...document.querySelectorAll('.ficha[data-mod]')].find(o => { if (o === f) return false; const r = o.getBoundingClientRect(); return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom; });
+  if (!otra) return;
+  const de = {l: f.offsetLeft, t: f.offsetTop}, despues = f.compareDocumentPosition(otra) & Node.DOCUMENT_POSITION_FOLLOWING;
+  otra[despues ? 'after' : 'before'](f);
+  arrastre.x += f.offsetLeft - de.l; arrastre.y += f.offsetTop - de.t;
+  f.style.transform = `translate(${e.clientX - arrastre.x}px,${e.clientY - arrastre.y}px) scale(1.06)`;
+});
+const suelta = () => { if (!arrastre) return; const {f} = arrastre; arrastre = null; f.classList.remove('lleva'); f.style.transform = ''; ordenar(idsFichas()); };
+document.addEventListener('pointerup', suelta); document.addEventListener('pointercancel', suelta);
+document.addEventListener('keydown', e => {
+  const f = e.target.closest?.('.ficha[data-mod]'), d = {ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1}[e.key]; if (!f || !d || e.target !== f) return;
+  e.preventDefault(); const ids = idsFichas(), i = ids.indexOf(f.dataset.mod), j = i + d; if (j < 0 || j >= ids.length) return;
+  [ids[i], ids[j]] = [ids[j], ids[i]]; ordenar(ids);
+});
 function vDinero(R) {
   const n = vienen().length;
   return `<h2>Gastos</h2><section class="panel col"><div><p class="suave">En total cuesta</p><p class="grande num">${plata(R.total)}</p>${n && R.total ? `<p class="suave num">Más o menos ${plata(Math.round(R.total / n))} por persona, entre ${n}.</p>` : ''}</div>
@@ -547,7 +645,7 @@ function vGente(R) {
     const x = R.per[p.id], tel = String(p.telefono || '').replace(/\D/g, '');
     const t = `Hola ${p.nombre}, para ${ev.nombre || 'la parrilla'} te falta pagar ${plata(-x.saldo)}.${ev.pago ? ' Puedes pagar aquí: ' + ev.pago : ''}`;
     return `<li class="fila">${cara(p.nombre)}<div class="crece"><b>${esc(p.nombre)}</b>${p.id === yo ? ' (tú)' : ''}<br><span class="num ${x.saldo < 0 && p.id !== ev.tesorero ? 'rojo' : 'suave'}">${p.id === ev.tesorero ? 'Junta la plata' : x.saldo < 0 ? 'Debe ' + plata(-x.saldo) : x.saldo > 0 ? 'Puso de más ' + plata(x.saldo) : 'Al día'}</span>${p.alergias ? `<br><span class="etq a">${esc(p.alergias)}</span>` : ''}</div>
-    ${organiza() || p.id === yo ? `<select style="width:auto" data-c="asiste|${esc(p.id)}" aria-label="¿Va ${esc(p.nombre)}?">${opts([['duda','Por confirmar'],['si','Sí va'],['no','No va']], p.asiste || 'duda')}</select>` : `<span class="etq">${{si: 'Sí va', no: 'No va'}[p.asiste] || 'Por confirmar'}</span>`}
+    ${organiza() || p.id === yo ? `<div class="seg" role="group" aria-label="¿Va ${esc(p.nombre)}?">${[['si','Va','Sí va'],['duda','?','Por confirmar'],['no','No','No va']].map(([k, e, t]) => `<button type="button" data-a="asiste" data-id="${esc(p.id)}" data-v="${k}" class="${(p.asiste || 'duda') === k ? 'on' : ''}" aria-pressed="${(p.asiste || 'duda') === k}" aria-label="${t}" title="${t}">${e}</button>`).join('')}</div>` : `<span class="etq">${{si: 'Sí va', no: 'No va'}[p.asiste] || 'Por confirmar'}</span>`}
     ${x.saldo < 0 && p.id !== yo && p.id !== ev.tesorero && (organiza() || yo === ev.tesorero) ? `<a class="boton mini" target="_blank" rel="noopener" href="https://wa.me/${tel}?text=${encodeURIComponent(t)}">Recordarle</a>` : ''}${btn('editarPersona', 'Editar', {id: p.id}, 'mini')}</li>`; }).join('')}</ul></section><p class="suave">Los gastos se dividen entre todos, menos quienes no van.</p>` : ''}`;
 }
 
@@ -568,12 +666,13 @@ const tareaLi = t => {
   return `<li class="fila ${t.hecho ? 'hecho' : ''}"><input type="checkbox" data-c="hecho|${esc(t.id)}"${t.hecho ? ' checked' : ''}${organiza() || t.encargado === yo ? '' : ' disabled'} aria-label="Completar ${esc(t.nombre)}"><div class="crece"><span class="nom">${esc(t.nombre)}</span>${t.nota ? `<div class="chico suave">${esc(t.nota)}</div>` : ''}</div>
   ${t.fecha ? `<span class="etq ${tarde ? 'r' : ''}">${tarde ? 'Atrasada: ' : 'Hasta el '}${esc(fechaTxt(t.fecha))}</span>` : ''}${t.hecho && !nombre(t.encargado) ? '' : enc(t.encargado, 'tareas', t.id)}${btn('editarTarea', 'Editar', {id: t.id, m: t.modulo}, 'mini')}</li>`;
 };
-const totalSec = (m, s) => `<div class="fila entre"><p><span class="suave">Total</span> <span class="num" style="font:800 1.5rem var(--titulo)">${plata(s.total)}</span>${m.presupuesto ? ` <span class="${s.total > cent(m.presupuesto) ? 'rojo' : 'suave'}">de ${plata(cent(m.presupuesto))} previstos</span>` : ''}</p>`;
+const totalSec = (m, s) => `<div class="fila entre"><p><span class="suave">Total</span> <span class="num" style="font:800 1.9rem var(--titulo)">${plata(s.total)}</span>${m.presupuesto ? ` <span class="${s.total > cent(m.presupuesto) ? 'rojo' : 'suave'}">de ${plata(cent(m.presupuesto))} previstos</span>` : ''}</p>`;
 
 const VISTAS = {
   gastos(m, R) {
     const s = R.secs[m.id], gs = todos('gastos', g => g.modulo === m.id);
-    return `<section class="panel col">${totalSec(m, s)}${btn('editarGasto', 'Agregar gasto', {m: m.id}, 'pri')}</div>
+    return `<section class="panel col">${totalSec(m, s)}${btn('editarGasto', 'Con receta o detalle', {m: m.id})}</div>
+    ${rapido('gasto', m.id, '¿Qué falta comprar?', true)}
     ${gs.length ? `<ul class="lista">${gs.map(g => {
       const ls = s.ls.filter(l => (l.plato || l.r).id === g.id), t = ls.reduce((a, l) => a + l.total, 0);
       const falta = ls.filter(l => !l.por).length, pg = ls[0]?.por;
@@ -598,15 +697,15 @@ const VISTAS = {
   },
   tareas(m) {
     const ts = todos('tareas', t => t.modulo === m.id), p = ts.filter(t => !t.hecho).sort((a, b) => (a.fecha || '9').localeCompare(b.fecha || '9')), h = ts.filter(t => t.hecho);
-    return `<section class="panel col"><div class="fila entre"><span class="suave">${h.length} de ${ts.length} listas</span><div class="fila">${p.some(t => !nombre(t.encargado)) && vienen().length ? btn('sortear', '🎲 Sortear encargados', {id: m.id}) : ''}${btn('editarTarea', 'Agregar', {m: m.id}, 'pri')}</div></div>
+    return `<section class="panel col"><div class="fila entre"><span class="suave">${h.length} de ${ts.length} listas</span><div class="fila">${p.some(t => !nombre(t.encargado)) && vienen().length ? btn('sortear', '🎲 Sortear encargados', {id: m.id}) : ''}</div></div>${organiza() ? rapido('tarea', m.id, '¿Qué hay que hacer o llevar?') : ''}
     ${ts.length ? `<ul class="lista">${[...p, ...h].map(tareaLi).join('')}</ul>` : nada('Agrega lo que hay que hacer o llevar y pon un encargado.')}</section>`;
   },
   votacion(m) {
     const qs = todos('preguntas', q => q.modulo === m.id);
     return `<div class="fila">${btn('editarPregunta', 'Nueva pregunta', {m: m.id}, 'pri')}<span class="suave chico">Puedes votar por más de una opción.</span></div>${qs.map(q => {
       const os = todos('opciones', o => o.pregunta === q.id).map(o => ({o, v: todos('votos', v => v.opcion === o.id && S.personas[v.persona])})), mx = Math.max(1, ...os.map(x => x.v.length));
-      return `<section class="panel col"><div class="fila entre"><h3>${esc(q.nombre)}</h3><div class="fila">${btn('editarPregunta', 'Editar', {id: q.id, m: m.id}, 'mini')}${btn('editarOpcion', 'Agregar opción', {q: q.id}, 'mini')}</div></div>
-      ${os.length ? `<ul class="lista">${os.map(({o, v}) => `<li class="fila"><input type="checkbox" data-c="voto|${esc(o.id)}"${v.some(x => x.persona === yo) ? ' checked' : ''} aria-label="Votar por ${esc(o.nombre)}"><div class="crece"><div class="fila entre"><b>${esc(o.nombre)}</b><span class="num">${v.length} voto(s)</span></div><div class="pista"><i style="width:${v.length / mx * 100}%"></i></div><span class="chico suave">${v.map(x => esc(nombre(x.persona))).join(', ')}</span></div>${btn('editarOpcion', 'Editar', {id: o.id, q: q.id}, 'mini')}</li>`).join('')}</ul>` : '<p class="suave">Agrega las opciones para votar.</p>'}</section>`; }).join('') || nada('Crea una pregunta para el grupo.')}`;
+      return `<section class="panel col"><div class="fila entre"><h3>${esc(q.nombre)}</h3><div class="fila">${btn('editarPregunta', 'Editar', {id: q.id, m: m.id}, 'mini')}</div></div>
+      ${os.length ? os.map(({o, v}, i) => `<div class="fila" style="flex-wrap:nowrap"><button type="button" class="voto${v.some(x => x.persona === yo) ? ' on' : ''}" style="--w:${v.length / mx * 100}%;--c:${COLORES[(i * 3 + 1) % COLORES.length]}" data-a="votar" data-o="${esc(o.id)}" aria-pressed="${v.some(x => x.persona === yo)}"><b>${v.some(x => x.persona === yo) ? '✓ ' : ''}${esc(o.nombre)}</b><span class="fila" style="flex-wrap:nowrap;gap:0;padding-left:7px">${v.slice(0, 5).map(x => caraDe(S.personas[x.persona], 's')).join('')}<b class="num" style="margin-left:8px">${v.length}</b></span></button>${btn('editarOpcion', 'Editar', {id: o.id, q: q.id}, 'mini')}</div>`).join('') : '<p class="suave">Agrega las opciones para votar.</p>'}${organiza() ? rapido('opcion', q.id, 'Otra opción…') : ''}</section>`; }).join('') || nada('Crea una pregunta para el grupo.')}`;
   },
   transporte(m) {
     const as = todos('autos', a => a.modulo === m.id), pas = todos('pasajeros', p => p.modulo === m.id && S.autos[p.auto]);
@@ -625,7 +724,7 @@ const VISTAS = {
   },
   calculo() {
     const ev = S.evento.evento, n = lleno(ev.calcPersonas) ? num(ev.calcPersonas) : vienen().length, d = destino();
-    return `<section class="panel col"><label class="fila">Calcular para <input type="number" min="0" style="width:90px" data-c="calcPersonas" value="${n}"${organiza() ? '' : ' disabled'}> personas</label>
+    return `<section class="panel col"><div class="mas-menos">${btn('personas', '−', {v: -1}, 'pri')}<div style="text-align:center"><b class="num">${n}</b><br><span class="suave">personas</span></div>${btn('personas', '＋', {v: 1}, 'pri')}</div>
     <div class="tabla"><table><thead><tr><th>Producto</th><th>Por persona</th><th class="d">Comprar</th><th></th></tr></thead><tbody>${todos('calculo').map(c => `<tr><td>${esc(c.nombre)}</td><td><div class="fila" style="flex-wrap:nowrap"><input type="number" min="0" step="any" inputmode="decimal" data-c="porPersona|${esc(c.id)}" value="${num(c.porPersona)}"${organiza() ? '' : ' disabled'} aria-label="${esc(c.nombre)} por persona"> ${esc(c.unidad)}</div></td><td class="d fuerte num">${cant(comprar(c, n))} ${esc(c.unidad)}</td>
     <td class="d"><div class="fila" style="justify-content:flex-end;flex-wrap:nowrap">${d && n ? btn('aGastos', 'Pasar a ' + esc(d.titulo), {id: c.id, n}, 'mini') : ''}${btn('editarCalculo', 'Editar', {id: c.id}, 'mini')}</div></td></tr>`).join('')}</tbody></table></div>
     <div>${btn('editarCalculo', 'Agregar producto')}</div><p class="chico suave">Son cantidades de referencia: ajústalas al apetito del grupo. Se redondea hacia arriba.</p></section>`;
@@ -642,7 +741,7 @@ const VISTAS = {
 const abiertos = new Set();
 document.addEventListener('toggle', e => { const k = e.target.dataset?.det; if (k) e.target.open ? abiertos.add(k) : abiertos.delete(k); }, true);
 const comprar = (c, n) => { const paso = ['UND', 'paquete', 'bolsa'].includes(c.unidad) ? 1 : c.unidad === 'g' ? 50 : .5; return Math.ceil(num(c.porPersona) * n / paso - 1e-9) * paso; };
-const destino = () => S.modulos.comida && S.modulos.comida.activo !== false ? S.modulos.comida : activos().find(m => m.tipo === 'gastos');
+const destino = () => S.modulos.comida && S.modulos.comida.activo !== false ? S.modulos.comida : activos().find(m => m.tipo === 'gastos' && /comida/i.test(m.titulo)) || activos().find(m => m.tipo === 'gastos');
 
 /* ---------- fotos ---------- */
 const memoria = {};
@@ -682,7 +781,12 @@ function abrir(html, alEnviar) {
   if (!dlg.open) dlg.showModal();
 }
 const pie = (borrarTxt, txt = 'Guardar') => `<div class="pie">${borrarTxt ? `<button type="button" class="izq rojo" data-borrar>${borrarTxt}</button>` : ''}<button type="button" data-a="cerrar">Cancelar</button><button type="submit" class="pri">${txt}</button></div>`;
+const DE_PERSONA = new Set(['comprador', 'encargado', 'persona', 'conductor', 'tesorero']);
 function campo(c, v) {
+  const radios = (cl, lista) => `<fieldset class="elige ${cl}"><legend>${c.l}</legend><div>${lista.map(([k, h, st = '', et = '']) => `<label${st ? ` style="${st}"` : ''}><input type="radio" name="${c.k}" value="${esc(k)}"${String(v ?? '') === String(k) ? ' checked' : ''}${c.req ? ' required' : ''}${et ? ` aria-label="${esc(et)}"` : ''}>${h}</label>`).join('')}</div></fieldset>`;
+  if (c.t === 'select' && DE_PERSONA.has(c.k)) return radios('', c.o.filter(([k]) => k || !c.req).map(([k, t]) => [k, (S.personas[k] ? caraDe(S.personas[k]) : '<span class="cara" style="--c:var(--suave)" aria-hidden="true">–</span>') + esc(t)]));
+  if (c.t === 'emoji') return radios('e', [...new Set([v, ...c.o].filter(Boolean))].map(e => [e, esc(e), '', 'Ícono ' + e]));
+  if (c.t === 'color') return radios('c', COLORES.map((x, i) => [x, '', '--c:' + x, 'Color ' + (i + 1)]));
   const n = `name="${c.k}"`, a = `${n}${c.req ? ' required' : ''}${c.ph ? ` placeholder="${esc(c.ph)}"` : ''}`;
   if (c.t === 'check') return `<label class="check"><input type="checkbox" ${n}${v ? ' checked' : ''}>${c.l}</label>`;
   const i = c.t === 'select' ? `<select ${a}>${opts(c.o, v)}</select>` : c.t === 'area' ? `<textarea rows="${c.r || 3}" ${a}>${esc(v)}</textarea>`
@@ -702,7 +806,7 @@ async function leerForm(f, campos) {
 /* Formulario genérico: crea o edita un registro de una tabla. */
 function editor(tabla, id, titulo, campos, fijo, nombreBorrar, alBorrar) {
   const r = S[tabla][id];
-  abrir(`<h2>${titulo}</h2>${campos.map(c => campo(c, r ? r[c.k] : c.v)).join('')}${pie(r && nombreBorrar)}`, async f => {
+  abrir(`<h2>${titulo}</h2>${campos.map(c => campo(c, r ? r[c.k] ?? (c.t === 'color' || c.t === 'emoji' ? c.v : undefined) : c.v)).join('')}${pie(r && nombreBorrar)}`, async f => {
     const d = await leerForm(f, campos);
     hacer([r ? op(tabla, id, d) : nuevoReg(tabla, {...fijo, ...d})]);
   });
@@ -736,7 +840,7 @@ const A = {
   copiarCompras: () => copiar('🛒 *Falta comprar*\n' + activos().filter(m => m.tipo === 'gastos').flatMap(lineas).filter(l => !l.por).map(l => `• ${l.r.nombre}: ${cant(num(l.r.cantidad))} ${l.r.unidad || ''}`).join('\n')),
   editarEvento: () => editor('evento', 'evento', 'Datos de la reunión', [{k:'nombre',l:'Nombre',req:1},{k:'fecha',l:'Fecha',t:'date'},{k:'hora',l:'Hora',t:'time'},{k:'lugar',l:'Lugar o dirección'},{k:'mapa',l:'Enlace de Google Maps (opcional)',t:'url'},
     {k:'tesorero',l:'¿Quién junta la plata?',t:'select',o:optPers('Nadie todavía')},{k:'pago',l:'Dónde pagar',ph:'Yape, Plin o cuenta'},{k:'moneda',l:'Símbolo de moneda',req:1},{k:'nota',l:'Aviso para todos (opcional)',t:'area'}]),
-  editarPersona: d => editor('personas', d.id, d.id ? 'Editar persona' : 'Agregar persona', [...(organiza() ? [{k:'nombre',l:'Nombre',req:1}] : []),{k:'telefono',l:'WhatsApp con código de país (opcional)',t:'tel',ph:'51 999 999 999'},{k:'alergias',l:'Alergias o restricciones',ph:'Vegetariano, alergia al maní…'}], {asiste:'duda'}, esAdmin() && 'Eliminar', p => {
+  editarPersona: d => editor('personas', d.id, d.id ? (d.id === yo ? 'Mi perfil' : 'Editar persona') : 'Agregar persona', [...(organiza() ? [{k:'nombre',l:'Nombre',req:1}] : []),{k:'telefono',l:'WhatsApp con código de país (opcional)',t:'tel',ph:'51 999 999 999'},{k:'alergias',l:'Alergias o restricciones',ph:'Vegetariano, alergia al maní…'}], {asiste:'duda'}, esAdmin() && 'Eliminar', p => {
     const usado = todos('gastos').concat(todos('ingredientes')).some(x => x.comprador === p.id) || todos('tragos').some(x => x.persona === p.id) || todos('pagos').some(x => x.de === p.id || x.a === p.id) || todos('cuotas').some(x => x.persona === p.id && x.estado === 'pagado');
     if (usado) { aviso('Tiene compras o pagos registrados. Márcalo como “No va” para no perderlos.'); return false; }
     borrar([['personas', p.id], ...todos('cuotas', c => c.persona === p.id).map(c => ['cuotas', c.id]), ...todos('votos', c => c.persona === p.id).map(c => ['votos', c.id]), ...todos('pasajeros', c => c.persona === p.id).map(c => ['pasajeros', c.id])], p.nombre + ' fue eliminado de la lista');
@@ -757,20 +861,29 @@ const A = {
     const ms = todos('modulos'), i = ms.findIndex(m => m.id === d.id), j = i + +d.v; if (!ms[j]) return;
     [ms[i], ms[j]] = [ms[j], ms[i]]; hacer(ms.map((m, k) => m.orden !== k + 1 && op('modulos', m.id, {orden: k + 1})).filter(Boolean)); A.secciones();
   },
+  arreglar: () => { arreglando = !arreglando; pintar(); },
+  personas: d => { const ev = S.evento.evento, n = lleno(ev.calcPersonas) ? num(ev.calcPersonas) : vienen().length; hacer([op('evento', 'evento', {calcPersonas: Math.max(1, Math.round(n) + +d.v)})]); },
+  votar: d => C.voto({checked: !S.votos[d.o + '_' + yo]}, d.o),
+  asiste: d => hacer([op('personas', d.id, {asiste: d.v})]),
+  apagar: d => { dlg.close(); hacer([op('modulos', d.id, {activo: false})]); aviso('Sección apagada. Vuelve a ponerla con “Agregar sección”.', 'Deshacer', () => hacer([op('modulos', d.id, {activo: true})])); },
   crearModulo(d) {
     const p = PLANTILLAS[d.i], m = nuevoReg('modulos', {tipo: p.tipo, icono: p.icono, titulo: p.titulo, activo: true});
     hacer([m, ...(p.items || []).map((n, i) => nuevoReg('tareas', {modulo: m.id, nombre: n, orden: i}))]);
     location.hash = m.id; A.editarModulo({id: m.id});
   },
   editarModulo(d) {
-    const m = S.modulos[d.id], c = [{k:'titulo',l:'Nombre',req:1},{k:'icono',l:'Ícono (emoji)'},encCampo()];
+    const m = S.modulos[d.id], c = [{k:'titulo',l:'Nombre',req:1},{k:'icono',l:'Ícono',t:'emoji',o:ICONOS},{k:'color',l:'Color',t:'color'},encCampo()];
     if (CON_COSTO.includes(m.tipo)) c.push({k:'presupuesto',l:'¿Cuánto piensan gastar? (opcional)',t:'number'});
-    editor('modulos', d.id, 'Editar sección', c, {}, esAdmin() && 'Eliminar sección', () => {
+    c[2].v = colorMod(m);
+    editor('modulos', d.id, 'Personalizar sección', c, {}, esAdmin() && 'Eliminar sección', () => {
       const hijos = t => todos(t, x => x.modulo === m.id).map(x => [t, x.id]);
-      borrar([['modulos', m.id], ...['gastos','tragos','cuotas','tareas','preguntas','autos','pasajeros','agenda'].flatMap(hijos),
+      const quitar = () => borrar([['modulos', m.id], ...['gastos','tragos','cuotas','tareas','preguntas','autos','pasajeros','agenda'].flatMap(hijos),
         ...todos('ingredientes', x => S.gastos[x.gasto]?.modulo === m.id).map(x => ['ingredientes', x.id]),
         ...todos('opciones', x => S.preguntas[x.pregunta]?.modulo === m.id).map(x => ['opciones', x.id]),
         ...todos('votos', x => S.preguntas[S.opciones[x.opcion]?.pregunta]?.modulo === m.id).map(x => ['votos', x.id])], `Se eliminó “${m.titulo}”`);
+      const n = ['gastos','tragos','tareas','preguntas','autos','agenda'].reduce((a, t) => a + hijos(t).length, 0);
+      abrir(`<h2>¿Eliminar “${esc(m.titulo)}”?</h2><p>${n ? `También se borra lo que tiene adentro (${n} ${n === 1 ? 'elemento' : 'elementos'}).` : 'Está vacía.'} Si solo quieres ocultarla, apágala: así no pierdes nada.</p><div class="pie"><button type="submit" class="izq rojo">Sí, eliminar</button><button type="button" data-a="cerrar">Cancelar</button>${btn('apagar', 'Solo apagarla', {id: m.id}, 'pri')}</div>`, quitar);
+      return false;
     });
   },
   editarGasto(d) {
@@ -802,10 +915,13 @@ const A = {
   editarTarea: d => editor('tareas', d.id, d.id ? 'Editar' : 'Agregar', [{k:'nombre',l:'¿Qué hay que hacer o llevar?',req:1},encCampo(),{k:'fecha',l:'Fecha límite',t:'date'},{k:'nota',l:'Nota',t:'area',r:2}], {modulo: d.m, hecho: false}, 'Eliminar'),
   sortear(d) {
     const carga = Object.fromEntries(vienen().map(p => [p.id, todos('tareas', t => t.encargado === p.id && !t.hecho).length]));
-    hacer(todos('tareas', t => t.modulo === d.id && !t.hecho && !nombre(t.encargado)).map(t => {
+    const ops = todos('tareas', t => t.modulo === d.id && !t.hecho && !nombre(t.encargado)).map(t => {
       const min = Math.min(...Object.values(carga)), c = Object.keys(carga).filter(k => carga[k] === min), g = c[Math.floor(Math.random() * c.length)];
       carga[g]++; return op('tareas', t.id, {encargado: g});
-    })); aviso('¡Sorteado! Les tocó primero a quienes tenían menos tareas.');
+    });
+    if (!ops.length) return;
+    hacer(ops);
+    abrir(`<h2>Resultado del sorteo</h2><p class="suave">Primero les toca a quienes tienen menos tareas.</p><div class="sorteo" aria-live="polite">${ops.map(o => `<div>${caraDe(S.personas[o.d.encargado])}<span class="crece"><b>${esc(nombre(o.d.encargado))}</b><br><span class="suave">${esc(S.tareas[o.id].nombre)}</span></span></div>`).join('')}</div><div class="pie"><button type="button" class="pri" data-a="cerrar">Listo</button></div>`);
   },
   editarPregunta: d => editor('preguntas', d.id, 'Pregunta', [{k:'nombre',l:'¿Qué quieres preguntar?',req:1}], {modulo: d.m}, 'Eliminar', q => { const o = todos('opciones', x => x.pregunta === q.id); borrar([['preguntas', q.id], ...o.map(x => ['opciones', x.id]), ...todos('votos', v => o.some(x => x.id === v.opcion)).map(v => ['votos', v.id])], 'Pregunta eliminada'); }),
   editarOpcion: d => editor('opciones', d.id, 'Opción', [{k:'nombre',l:'Opción',req:1}], {pregunta: d.q}, 'Eliminar', o => borrar([['opciones', o.id], ...todos('votos', v => v.opcion === o.id).map(v => ['votos', v.id])], 'Opción eliminada')),
@@ -870,7 +986,7 @@ const A = {
   },
   miContrasena: () => abrir(`<h2>Cambiar mi contraseña</h2><label>Contraseña actual<input name="a" type="password" required autocomplete="current-password"></label><label>Contraseña nueva (mínimo 8)<input name="n" type="password" required minlength="8" maxlength="100" autocomplete="new-password"></label><label>Repite la nueva<input name="r" type="password" required autocomplete="new-password"></label>${pie()}`, async f => {
     if (f.elements.n.value !== f.elements.r.value) throw Error('Las contraseñas nuevas no son iguales.');
-    await api({accion: 'contrasena', actual: f.elements.a.value, nueva: f.elements.n.value}); aviso('Contraseña cambiada.');
+    await api({accion: 'contrasena', actual: limpia(f.elements.a.value), nueva: limpia(f.elements.n.value)}); aviso('Contraseña cambiada.');
   }),
   async salir() {
     if (cola.length) { try { await esperarCola(); } catch (e) { return aviso(e.message); } }
@@ -928,7 +1044,7 @@ const C = {
 };
 document.addEventListener('click', e => { const b = e.target.closest?.('[data-a]'); if (b) permite(b.dataset.a, b.dataset) ? A[b.dataset.a](b.dataset) : aviso('No tienes permiso para eso.'); });
 document.addEventListener('change', e => { const k = e.target.dataset?.c; if (!k) return; sucio = false; const [n, ...r] = k.split('|'); enCambio = true; C[n](e.target, ...r); setTimeout(() => { enCambio = false; if (pendiente) pintar(); }, 0); }); // se guarda ya; se repinta cuando el foco pasó al siguiente campo
-addEventListener('hashchange', () => { sucio = false; pintar(); scrollTo(0, 0); });
+addEventListener('hashchange', () => { sucio = false; arreglando = false; pintar(); scrollTo(0, 0); });
 
 /* ---------- inicio ---------- */
 if (!URL_API && !S.evento.evento) hacer(semilla()); else pintar();
